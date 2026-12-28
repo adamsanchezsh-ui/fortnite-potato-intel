@@ -7,8 +7,8 @@ Set-ItemProperty $ini -Name IsReadOnly -Value $false
 if (-not (Test-Path "$ini.backup")) { Copy-Item $ini "$ini.backup" }
 
 $set = [ordered]@{
-  'sg.ResolutionQuality' = '50'
-  'sg.ViewDistanceQuality' = '0'
+  'sg.ResolutionQuality' = '75'
+  'sg.ViewDistanceQuality' = '1'
   'sg.AntiAliasingQuality' = '0'
   'sg.ShadowQuality' = '0'
   'sg.GlobalIlluminationQuality' = '0'
@@ -31,4 +31,4 @@ foreach ($key in $set.Keys) {
 }
 [IO.File]::WriteAllText($ini, $text)
 Set-ItemProperty $ini -Name IsReadOnly -Value $true
-Write-Host 'Hotovo. Potato nastaveni je zapsane.'
+Write-Host 'Hotovo. Okno muzes zavrit, nastaveni zustane.'
